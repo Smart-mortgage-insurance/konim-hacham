@@ -669,3 +669,47 @@
     } catch (e) {}
   })();
 </script>
+<style>
+  .free-pop { position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 16px;
+    background: rgba(10, 30, 22, .55); }
+  .free-pop .box { position: relative; max-width: 440px; width: 100%; background: var(--paper); color: var(--ink); border-radius: 22px;
+    padding: 30px 26px 24px; text-align: center; box-shadow: 0 24px 60px -18px rgba(0,0,0,.45); font-family: Heebo, system-ui, sans-serif; }
+  .free-pop .em { font-size: 44px; line-height: 1; }
+  .free-pop h2 { font-family: "Suez One", serif; font-size: 30px; margin: 12px 0 8px; color: var(--brand-deep); }
+  .free-pop p { font-size: 17px; line-height: 1.6; margin: 0 0 18px; color: var(--ink); }
+  .free-pop .go { display: block; background: var(--brand); color: #fff; font-weight: 800; font-size: 18px; padding: 13px 18px;
+    border-radius: 14px; text-decoration: none; }
+  .free-pop .later { margin-top: 10px; background: none; border: 0; color: var(--muted); font-size: 15px; cursor: pointer; font-family: inherit; }
+  .free-pop .x { position: absolute; top: 12px; inset-inline-start: 12px; width: 34px; height: 34px; border: 0; border-radius: 50%;
+    background: var(--ground); color: var(--ink); font-size: 16px; font-weight: 700; cursor: pointer; }
+</style>
+<script>
+  /* חלון קופץ: תקופת שימוש חינם (לכבוד 11.11). נעלם לבד אחרי תום התקופה — אותו תאריך כמו FREE_UNTIL בשרת. */
+  (function () {
+    try {
+      var FREE_UNTIL = new Date("2026-11-17T23:59:59+02:00");
+      if (new Date() > FREE_UNTIL) return;
+      var STORE = "https://chromewebstore.google.com/detail/cphldniedimjdlpokmolmlkgdhclfjap";
+      var w = document.createElement("div");
+      w.className = "free-pop";
+      w.setAttribute("role", "dialog"); w.setAttribute("aria-modal", "true"); w.setAttribute("aria-labelledby", "freePopT");
+      w.innerHTML =
+        '<div class="box">' +
+          '<button type="button" class="x" aria-label="סגירה">✕</button>' +
+          '<div class="em">🎉</div>' +
+          '<h2 id="freePopT">עכשיו בחינם!</h2>' +
+          '<p>לכבוד מבצעי 11.11 — קונים חכם <b>פתוח לשימוש חופשי</b>, בלי לנצל קרדיטים, עד <b>17.11</b>.<br>זה הזמן לבדוק מוצרים לפני שקונים.</p>' +
+          '<a class="go" href="' + STORE + '" target="_blank" rel="noopener">התקינו מחנות Chrome</a>' +
+          '<button type="button" class="later">אולי אחר כך</button>' +
+        '</div>';
+      var close = function () { w.remove(); document.removeEventListener("keydown", onKey); };
+      var onKey = function (e) { if (e.key === "Escape") close(); };
+      w.addEventListener("click", function (e) { if (e.target === w) close(); });
+      w.querySelector(".x").onclick = close;
+      w.querySelector(".later").onclick = close;
+      w.querySelector(".go").addEventListener("click", function () { setTimeout(close, 0); });
+      document.addEventListener("keydown", onKey);
+      document.body.appendChild(w);
+    } catch (e) {}
+  })();
+</script>
